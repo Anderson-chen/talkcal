@@ -38,7 +38,7 @@ services:
   # Caddy 自己跟 Let's Encrypt 拿憑證、續期；憑證放 nginx 的話還要另外執行 certbot、排續期。
   # 對外只有 Caddy 的 80/443，web 的 18080 還是只綁 127.0.0.1
   caddy:
-    image: caddy:2.11.6-alpine
+    image: caddy:2.11.9-alpine
     container_name: talkcal-caddy
     ports:
       - "80:80"

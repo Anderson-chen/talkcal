@@ -11,8 +11,8 @@
 #   - postgres 的埠只綁 127.0.0.1（deploy/compose.yaml）
 #
 # 第三方映像檔，2026-11-10 評估。都已升到發布滿 14 天的最新版（.github/renovate.json5 的 minimumReleaseAge）：
-#   - Caddy 2.11.6：對外的服務只有 Caddy，HTTP/2、Range 的 DoS 外面碰得到，只接受到升版為止。
-#     2.11.9 修掉了 x/net/html 以外的全部，2026-11-20 發布滿 14 天，Renovate 11-23 開 PR；到期日給到合併的隔天
+#   - Caddy 2.11.9（2026-12-02 評估）：Caddy 執行檔本身沒有要處理的漏洞，剩下的是基底 alpine 的 OpenSSL。
+#     Caddy 的 TLS、HTTP/3 用 Go 自己的實作，不連結 OpenSSL；等上游重 build 映像檔，給兩週
 #   - 觀測堆疊：Grafana 只綁 127.0.0.1、其他只在 compose 網路裡，外面連不到；上游還沒帶修補，給一個月
 #   - postgres-exporter：v0.20.1 已是最新版，不發布埠，只有 Alloy 會來抓；給兩個月
 vulnerabilities:
@@ -129,34 +129,13 @@ vulnerabilities:
     statement: gosu 只在啟動時切換使用者，不處理外部輸入；上游問題，見檔案開頭（2026-11-19 評估：要有 HTTP/1 server 才會觸發，gosu 不開 server）
     expired_at: 2027-01-14
   # ── 第三方映像檔，說明見檔案開頭 ──
-  - id: CVE-2026-111497
-    statement: Caddy 2.11.6 基底的 brotli；Caddy 不用 libcurl。等 2.11.9，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-92392
-    statement: Caddy 2.11.6 基底的 curl；Caddy 執行時不呼叫它。等 2.11.9，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-107891
-    statement: Caddy 2.11.6 基底的 musl regcomp；等 2.11.9，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-85091
-    statement: Caddy 2.11.6 基底的 zlib gz 檔函式，Caddy 的壓縮不走這條；等 2.11.9，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-78669
-    paths: [usr/bin/caddy]
-    statement: Caddy 2.11.6 對外，碰得到；只接受到 2.11.9 滿 14 天，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-111943
-    paths: [usr/bin/caddy]
-    statement: Caddy 2.11.6 對外，碰得到；只接受到 2.11.9 滿 14 天，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-78667
-    paths: [usr/bin/caddy]
-    statement: Caddy 2.11.6 對外，碰得到；只接受到 2.11.9 滿 14 天，見檔案開頭
-    expired_at: 2026-11-24
-  - id: CVE-2026-97031
-    paths: [usr/bin/caddy]
-    statement: Caddy 2.11.6 對外，碰得到；只接受到 2.11.9 滿 14 天，見檔案開頭
-    expired_at: 2026-11-24
+  - id: CVE-2026-124709
+    statement: Caddy 2.11.9 基底的 OpenSSL QUIC；Caddy 的 HTTP/3 用 Go 的 quic-go，不連結 OpenSSL。等上游重 build，見檔案開頭
+    expired_at: 2026-12-16
+  - id: CVE-2026-137181
+    paths: [usr/share/grafana/bin/grafana]
+    statement: Grafana 內嵌的 OpenFGA 逾時時誤授權；Grafana 只綁 127.0.0.1，見檔案開頭。升版在 Renovate 的觀測堆疊 PR
+    expired_at: 2026-12-16
   - id: CVE-2026-116587
     paths: [usr/bin/caddy, usr/bin/alloy, usr/share/grafana/bin/grafana, usr/bin/mimir, tempo, usr/bin/loki]
     statement: go-jose 解析惡意 JWK 的 DoS；沒有設定 JWT、OAuth 登入，Caddy 只跟 Let's Encrypt 交換。等上游帶修補，見檔案開頭
