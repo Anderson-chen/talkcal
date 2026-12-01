@@ -20,7 +20,8 @@ description: 開 PR 前的審查分級表：改到什麼要審多深，修改者
   - 先 commit 再執行，改到的檔案另外 commit：`/simplify` 讀的是已經 commit 的 diff。
   - 分支名稱要給：還沒 push 的分支沒有 upstream，不給的話 `/simplify` 只讀最後一個 commit 的 diff。
 - `/security-review` 不接受分支參數，審的是工作目錄 checkout 的分支。
-- 改到中文的分支，審核者另外做文案審查：呼叫 `copy-reviewer`（[copy-reviewer.md](../../agents/copy-reviewer.md)），只給分支名稱。寫的人重看自己的句子，會照寫的時候的意思去讀，讀不出哪裡不通順。
+- 第 3 級的 `/code-review high` 和 `/security-review` 同時執行：在同一則訊息呼叫兩個指令，兩個指令開的 subagent 都回報之後，再寫回報。兩個都只讀檔案，依序執行的話每一輪要多等 4～9 分鐘。
+- 改到中文的分支，文案審查由主 session 在投票前呼叫 `copy-reviewer` 做一次，見 [open-pr skill](../open-pr/SKILL.md) 的「順序」。
 - 第 3 級裡出錯難收拾的（資料遷移、刪資源），由人手動執行 `/code-review ultra`：這是雲端多 agent 審查、另外計費，只能由人啟動。
 
 ## 下一步

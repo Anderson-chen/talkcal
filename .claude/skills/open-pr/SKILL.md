@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: 分支開好、要開始改到開 PR 時使用（由主 session 執行，在 `branch` 之後）：照順序呼叫修改者、審核者、三個投票者，兩票通過後執行測試、開 PR 或改 PR。內容包括 agent 的 prompt 格式、輪數上限、審查分級表、要執行的測試、PR 描述的寫法。
+description: 分支開好、要開始改到開 PR 時使用（由主 session 執行，在 `branch` 之後）：照順序呼叫修改者、審核者、文案審查員、三個投票者，兩票通過後執行測試、開 PR 或改 PR。內容包括 agent 的 prompt 格式、輪數上限、審查分級表、要執行的測試、PR 描述的寫法。
 disable-model-invocation: true
 ---
 
@@ -10,11 +10,11 @@ disable-model-invocation: true
 
 ## 開 PR 前：修改、審核、投票
 
-開 PR 前，改動由五個 agent 分工：一個修改、一個審核、三個投票，兩票通過才開 PR。
+開 PR 前，改動由五個 agent 分工：一個修改、一個審核、三個投票，兩票通過才開 PR。投票前，主 session 另外呼叫文案審查員看一次改到的中文。
 
-- 五個 agent 都從新的對話開始，讀不到主 session 跟使用者的對話，也讀不到其他 agent 的推論。寫的人重看自己的 diff，會沿用寫的時候的假設；審的人先拿到寫的人的說明，還沒查就會接受那個結論。
-- 定義在 `.claude/agents/`：修改者 [pr-author.md](../../agents/pr-author.md)、審核者 [pr-reviewer.md](../../agents/pr-reviewer.md)，三個投票者 [pr-voter-fable.md](../../agents/pr-voter-fable.md)、[pr-voter-opus.md](../../agents/pr-voter-opus.md)、[pr-voter-sonnet.md](../../agents/pr-voter-sonnet.md)。
-- 主 session 只做這些：開 issue、問分支名稱、照下面的順序呼叫五個 agent、轉交回報、執行測試、開 PR。
+- 這些 agent 都從新的對話開始，讀不到主 session 跟使用者的對話，也讀不到其他 agent 的推論。寫的人重看自己的 diff，會沿用寫的時候的假設；審的人先拿到寫的人的說明，還沒查就會接受那個結論。
+- 定義在 `.claude/agents/`：修改者 [pr-author.md](../../agents/pr-author.md)、審核者 [pr-reviewer.md](../../agents/pr-reviewer.md)，三個投票者 [pr-voter-fable.md](../../agents/pr-voter-fable.md)、[pr-voter-opus.md](../../agents/pr-voter-opus.md)、[pr-voter-sonnet.md](../../agents/pr-voter-sonnet.md)，文案審查員 [copy-reviewer.md](../../agents/copy-reviewer.md)。
+- 主 session 只做這些：開 issue、問分支名稱、照下面的順序呼叫 agent、轉交回報、執行測試、開 PR。
   - 不改檔案。使用者在對話裡交代的事先照 `issue` skill 寫進 issue，修改者才讀得到。修改者回報 issue 要猜才能改時，也回到 `issue` skill 問使用者、改 issue，再重新呼叫修改者。
   - agent 的回報原樣存成檔案，一份回報一個檔案，放在 repo 外面的資料夾（scratchpad 這類）。轉交給下一個 agent 時給檔案路徑，不摘要、不改寫，也不貼內文。
   - 回報檔的路徑只給下一步要用的 agent：投票者讀到別的票，就不是各自判斷。
@@ -22,7 +22,7 @@ disable-model-invocation: true
   - 不在呼叫 agent 的資料夾切換分支。Claude Code 從工作目錄讀 `.claude/agents/` 的定義，切換分支後要過幾秒才換成新的版本，馬上呼叫會拿到上一個分支的定義，`model` 也會跟著錯。
   - 分支改到 `CLAUDE.md`、`.claude/rules/`、`.claude/skills/` 或 `.claude/agents/` 時，從新開的 session 呼叫 agent：`CLAUDE.md` 和 `.claude/rules/` 載入的是 session 開始時的版本，agent 會先照那一版做。
   - 分支名稱裡沒有 issue 編號時（已經 push、照 `branch` skill 不改名的分支），呼叫審核者、投票者之前先停下來問使用者：這兩種 agent 只拿到分支名稱，issue 編號取自名稱。
-  - 呼叫審核者、投票者之前先執行 `git fetch origin`。agent 自己不 fetch：三個投票者同時 fetch 會搶同一個 ref 的 lock。
+  - 呼叫審核者、文案審查員、投票者之前先執行 `git fetch origin`。agent 自己不 fetch：三個投票者同時 fetch 會搶同一個 ref 的 lock。
   - 回報第一行的 commit 不等於 `git rev-parse <分支>`，或 agent 停下來回報工作目錄不對時，那份回報不算數：把工作目錄處理好，重新呼叫同一種 agent。
 
 ### 呼叫 agent
@@ -35,10 +35,11 @@ disable-model-invocation: true
   |---|---|
   | 修改者 `pr-author` | `issue 編號：<編號>`、`分支名稱：<分支>`、`回報檔：<回報檔>` |
   | 審核者 `pr-reviewer` | `分支名稱：<分支>`、`回報檔：<回報檔>` |
+  | 文案審查員 `copy-reviewer` | `分支名稱：<分支>` |
   | 投票者 `pr-voter-*` | `分支名稱：<分支>` |
 
   表格裡的每個欄位各占一行。回報檔放哪些：
-  - 修改者第二輪起：觸發這一輪的審核者回報、三張票或測試的輸出。
+  - 修改者第二輪起：觸發這一輪的審核者回報、文案審查的回報、三張票或測試的輸出。
   - 審核者第二輪起：上一輪審核者的回報、修改者這一輪的回報；修改者這一輪如果是因為投票或測試沒過才開始的，也給三張票或測試的輸出。
 - 呼叫前關掉自動記憶：Claude Code 文件寫 subagent 不載入主 session 的自動記憶，但在桌面 app 呼叫的 subagent，context 裡有 `MEMORY.md` 的內容，裡面記著使用者在對話裡說過的偏好和決定。在 `.claude/settings.local.json` 設 `"autoMemoryEnabled": false`（只對本機這個專案有效，不 commit），重新開 session 再執行這個 skill；開完 PR 再改回來。
 
@@ -46,11 +47,14 @@ disable-model-invocation: true
 
 1. 修改者改、commit。
 2. 審核者審。有列問題就回到第 1 步；修改者改完，換新的審核者再審。
-3. 審核者沒有列問題之後，同時呼叫三個投票者，各投一票。
-4. 兩票通過就照下面的「照改到的地方驗證」執行測試、開 PR。沒過就帶著三張票回到第 1 步；測試沒過也回到第 1 步，帶的是測試的輸出。
+3. 審核者沒有列問題之後，分支改到中文的話，呼叫文案審查員。文案審查員有列句子，就呼叫修改者改，回報檔給文案審查的回報；修改者改完不再呼叫審核者。文案審查員沒列句子，或分支沒改到中文，直接到第 4 步。
+4. 同時呼叫三個投票者，各投一票。
+5. 兩票通過就照下面的「照改到的地方驗證」執行測試、開 PR。沒過就帶著三張票回到第 1 步；測試沒過也回到第 1 步，帶的是測試的輸出。
 
-- 修改和審核最多 3 輪、投票最多 2 次，超過就停下來問使用者。投票沒過回到第 1 步之後，輪數接著算。修改者因為 issue 要猜而停下來、回報因為 commit 或工作目錄不對而不算數，重新呼叫時都不算一輪。
-- 審核和投票看的要是分支最後一個 commit。審核者、投票者的回報第一行寫看的 commit；開 PR 前核對最後一輪審核和三張票寫的都等於 `git rev-parse <分支>`。之後又有 commit 就重新審核、投票。
+- 修改和審核最多 3 輪、投票最多 2 次，超過就停下來問使用者。投票沒過回到第 1 步之後，輪數接著算，下一次投票前照樣做一次文案審查。修改者處理文案審查的那一輪沒有審核，不算一輪。修改者因為 issue 要猜而停下來、回報因為 commit 或工作目錄不對而不算數，重新呼叫時都不算一輪。
+- 審核和投票看的要是分支最後一個 commit。審核者、投票者的回報第一行寫看的 commit；開 PR 前核對最後一輪審核和三張票寫的都等於 `git rev-parse <分支>`。之後又有 commit 就重新審核、投票。例外是修改者處理文案審查的 commit：不重新審核，最後一輪審核看的 commit 等於文案審查之前的分支就算數，三張票照樣要等於 `git rev-parse <分支>`。
+- 文案審查由另一個 agent 做：寫的人重看自己的句子，會照寫的時候的意思去讀，讀不出哪裡不通順。
+- 文案審查只在投票前做一次，審核者每一輪不做：用字不影響行為，每一輪都審的話，每一輪多花 7～10 分鐘。修正用字之後沒有審核；修正如果改變了行為，由投票者投不通過，投票者會從頭看整個分支。
 - 三個投票者用不同的模型（`fable`、`opus`、`sonnet`）：同一個模型的錯誤會一起錯，三票用同一個模型的話，多幾票不會比較準。怎麼投票見 [vote skill](../vote/SKILL.md)。
 
 ### 審查分級
@@ -59,7 +63,7 @@ disable-model-invocation: true
 
 ### 呼叫不到定義時
 
-session 呼叫不到分支上的定義時（例如定義檔是 session 開始之後才加的），每個 agent 各開一個新的對話，貼上定義檔的內文和定義檔 `skills:` 列的 skill 全文；三個投票者各用不同的模型。審核者的文案審查也另外開一個新的對話，貼上 `copy-reviewer.md` 的內文。
+session 呼叫不到分支上的定義時（例如定義檔是 session 開始之後才加的），每個 agent 各開一個新的對話，貼上定義檔的內文和定義檔 `skills:` 列的 skill 全文；三個投票者各用不同的模型。文案審查也另外開一個新的對話，貼上 `copy-reviewer.md` 的內文。
 
 ## 照改到的地方驗證
 

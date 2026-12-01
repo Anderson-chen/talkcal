@@ -22,7 +22,7 @@ skills:
 
 - 改動跟 issue 對不對得上：做法、每一條驗收條件、issue 沒提到的改動。
 - 照 `review-levels` 的分級表判斷屬於第幾級，執行表格和表格下方列給審核者的審查。指令的指示要開 subagent 時照開。找到的都放進問題清單。
-- commit、註解、文件有沒有照 `.claude/rules/` 的規則和 `.claude/skills/` 裡那一步的 skill。
+- commit、註解、文件有沒有照 `.claude/rules/` 的規則和 `.claude/skills/` 裡那一步的 skill。diff 裡 `writing.md` 管的用字、排版、句型不列：文案審查在投票前另外做，見 `open-pr` 的「順序」。commit 訊息的用字照樣審：文案審查只看 diff，不看 commit 訊息。
 
 ## 第二輪起
 
@@ -41,7 +41,7 @@ skills:
 
 ```
 審的 commit：<SHA>
-級別和執行的審查：<第幾級；執行了哪些指令、有沒有做文案審查>
+級別和執行的審查：<第幾級；執行了哪些指令>
 
 上一輪的問題（第二輪起才寫）：
 | 編號 | 改了沒有 | 沒改的理由成不成立 |
