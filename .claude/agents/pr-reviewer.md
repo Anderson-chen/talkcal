@@ -22,7 +22,7 @@ skills:
 
 - 改動跟 issue 對不對得上：做法、每一條驗收條件、issue 沒提到的改動。
 - 照 `review-levels` 的分級表判斷屬於第幾級，執行表格和表格下方列給審核者的審查。指令的指示要開 subagent 時照開。找到的都放進問題清單。
-- commit、註解、文件有沒有照 `.claude/rules/` 的規則和 `.claude/skills/` 裡那一步的 skill。
+- commit、註解、文件有沒有照 `.claude/rules/` 的規則和 `.claude/skills/` 裡那一步的 skill。`writing.md` 管的用字、排版、句型不列：文案審查在投票前另外做，見 `open-pr` 的「順序」。
 
 ## 第二輪起
 
