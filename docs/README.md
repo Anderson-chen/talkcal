@@ -22,6 +22,7 @@
 | 有哪些測試、各測什麼、怎麼單獨跑、要先起什麼 | [testing.md](testing.md) |
 | 測試覆蓋率怎麼看、為什麼不設門檻 | [test-coverage.md](test-coverage.md) |
 | 套件怎麼自動升級、升級 PR 怎麼審 | [dependency-updates.md](dependency-updates.md) |
+| 開 PR 前的 workflow 多花多少時間和 token、抓到哪些問題：#330 走和不走各做一次的比較 | [workflow-comparison.md](workflow-comparison.md) |
 
 ## 上線之後
 
