@@ -1,6 +1,6 @@
 # 指令規則
 
-指令都在 repo 根目錄下執行。開 PR 前照改到的地方執行哪些測試，見 [open-pr skill](../skills/open-pr/SKILL.md) 的「照改到的地方驗證」。那張表和下面這張表都沒有的腳本，先讀腳本開頭的說明再執行；每種測試要先準備什麼見 [docs/testing.md](../../docs/testing.md)。
+指令都在 repo 根目錄下執行。開 PR 前照改到的地方執行哪些測試，見 [project.md](../project.md) 的「照改到的地方驗證」。那張表和下面這張表都沒有的腳本，先讀腳本開頭的說明再執行；每種測試要先準備什麼見 [docs/testing.md](../../docs/testing.md)。
 
 ## 先問使用者才能執行
 
