@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "issue-to-pr": {
+      "source": { "source": "github", "repo": "Anderson-chen/issue-to-pr" }
+    }
+  },
+  "enabledPlugins": {
+    "issue-to-pr@issue-to-pr": true
+  }
+}

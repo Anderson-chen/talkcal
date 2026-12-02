@@ -1,4 +1,5 @@
 - 專案介紹、使用方式，看 [README.md](README.md)。
 - 回答用繁體中文。
-- 寫文件、註解、介面文字、prompt、issue、PR、commit 的文字，都照 `.claude/rules/writing.md`。
+- 寫文件、註解、介面文字、prompt、issue、PR、commit 的文字之前，執行 `issue-to-pr:writing` skill，照它寫；寫程式碼註解之前，也執行 `issue-to-pr:comments` skill。
+- 開 issue 到開 PR 的流程（`/issue`、`/open-pr`）由 plugin [issue-to-pr](https://github.com/Anderson-chen/issue-to-pr) 提供，talkcal 專屬的設定在 [.claude/project.md](.claude/project.md)。
 - 要執行指令時照 `.claude/rules/commands.md`。
