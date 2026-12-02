@@ -1,7 +1,8 @@
 {
   "extraKnownMarketplaces": {
     "issue-to-pr": {
-      "source": { "source": "github", "repo": "Anderson-chen/issue-to-pr" }
+      "source": { "source": "github", "repo": "Anderson-chen/issue-to-pr" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
