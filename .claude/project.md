@@ -55,6 +55,15 @@ PR 描述列測試檔時，照 [docs/testing.md](../docs/testing.md) 的種類�
 - 要新的 label 時，先確認現有的真的放不下；新增時說明（description）寫判斷用的問句或範圍，跟 docs/classification.md 用同一個名字。
 - 做到一半發現放錯段，直接改 label，sub-issue 也搬到對的 epic 底下。
 
+## 拆 issue 的門檻
+
+開 issue 時，草稿有一項超過就拆成 sub-issue：
+
+- 驗收條件超過 8 條。
+- `area:` label 超過 2 個。
+
+門檻取自兩張 issue 的對照：#330 有 4 條驗收條件、1 個 `area:`，開 PR 前審查 14 分鐘；#331 有 32 條、4 個，審核 4 輪，花了 9.2 小時。
+
 ## 文件和圖片的位置
 
 - ADR 放 `docs/adr/`，寫法照 [docs/adr/README.md](../docs/adr/README.md)。
