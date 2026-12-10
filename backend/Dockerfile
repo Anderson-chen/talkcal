@@ -6,7 +6,7 @@
 # GitHub 慢的時候要十幾分鐘，Docker Hub 拉映像檔快得多。
 # Gradle 版本跟 gradle/wrapper/gradle-wrapper.properties 對齊，本機和容器才用同一版 Gradle。
 # JDK 25 跟 build.gradle 的 toolchain 同一版，Gradle 才會直接用映像檔裡的 JDK，不另外下載
-FROM gradle:9.2.1-jdk25-noble AS build
+FROM gradle:9.3.0-jdk25-noble AS build
 
 ENV GRADLE_USER_HOME=/gradle-cache
 WORKDIR /src
