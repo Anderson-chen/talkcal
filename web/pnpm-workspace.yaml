@@ -10,4 +10,4 @@ saveExact: true
 
 # 間接依賴的漏洞，上層套件還沒升版時用這裡指定修補版本；上層帶到這個版本後刪掉
 overrides:
-  cross-spawn: 7.1.0  # CVE-2026-137199，由 eslint 引入
+  cross-spawn: 7.1.1  # CVE-2026-137199，由 eslint 引入
